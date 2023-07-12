@@ -1,0 +1,6 @@
+{
+my $access  = $nut{access} || 'localhost';
+
+$OUT .= "LISTEN 127.0.0.1";
+$OUT .= "\nLISTEN $LocalIP" if ($access eq 'private');
+}

@@ -1,0 +1,7 @@
+{
+    if ( ($nut{Master} || 'yes') ne 'no' ) {
+	$OUT = "MONITOR UPS\@localhost 1 upsmaster $nut{MasterPass} master";
+    } else {
+	$OUT = "MONITOR $nut{SlaveUPS} 1 upsslave $nut{SlavePass} slave";
+    }
+}

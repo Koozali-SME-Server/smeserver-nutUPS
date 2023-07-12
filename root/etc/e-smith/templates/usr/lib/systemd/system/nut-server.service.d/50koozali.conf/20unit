@@ -1,0 +1,4 @@
+[Unit]
+PartOf=nut.service
+After=nut.service  network-online.target
+

@@ -1,0 +1,3 @@
+#Nut Service
+nut              3493/tcp                       # Network UPS Tools
+nut              3493/udp                       # Network UPS Tools

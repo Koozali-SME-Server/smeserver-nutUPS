@@ -1,0 +1,1 @@
+SERVER={ $nut{Master} || 'yes' }

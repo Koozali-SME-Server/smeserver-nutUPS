@@ -1,0 +1,2 @@
+[Service]
+ExecStartPre=/sbin/e-smith/service-status nut

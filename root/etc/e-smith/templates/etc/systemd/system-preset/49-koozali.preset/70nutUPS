@@ -1,0 +1,16 @@
+# nut UPS specific subservices
+{
+$nutstatus = $nut{status} || 'disabled';
+$master = $nut{Master} || 'yes';
+
+if ($nutstatus eq 'enabled') {
+	$OUT .= "enable	nut-server.service\n" if ($master eq  'yes');
+	$OUT .= "disable nut-server.service\n" unless ($master eq  'yes');
+	$OUT .= "enable	nut-monitor.service\n";
+  }
+else
+  {
+        $OUT .= "disable nut-server.service\n";
+        $OUT .= "disable nut-monitor.service\n";
+  }
+}

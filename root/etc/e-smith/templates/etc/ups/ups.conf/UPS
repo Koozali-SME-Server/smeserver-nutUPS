@@ -1,0 +1,16 @@
+{
+    my $model = $nut{Model} || "usbhid-ups";
+    my $device = $nut{Device} || "/var/lib/ups/hiddev0";
+    my $type = $nut{Type};
+    my $mfr = $nut{mfr};
+    my $mdl = $nut{mdl};
+    $OUT .= "[UPS]\n";
+    $OUT .= "\tdriver = $model\n";
+    if  ($model eq 'genericups')
+    { 
+      $OUT .= "\tupstype = $type\n" if defined $type;
+      $OUT .= "\tmfr = $mfr\n" if defined $mfr;
+      $OUT .= "\tmodel = $mdl\n" if defined $mdl;
+    }
+    $OUT .= "\tport = $device\n";
+}

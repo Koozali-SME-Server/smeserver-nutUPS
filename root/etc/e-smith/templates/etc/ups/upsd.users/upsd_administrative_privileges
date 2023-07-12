@@ -1,0 +1,14 @@
+{
+    # create admin user for upsd to allow setting of
+    # UPS parameters via upsrw
+
+    $OUT .= "";
+    return unless (($nut{AdminUser} || 'disabled') eq 'enabled');
+    return unless (($nut{AdminPass} || '') ne '');
+
+    $OUT .= "\n";
+    $OUT .= "       [admin]\n";
+    $OUT .= "               password  = $nut{AdminPass}\n";
+    $OUT .= "               actions   = set\n";
+    $OUT .= "               instcmds  = all\n";
+}

@@ -1,0 +1,8 @@
+       [upsmaster]
+               password  = { $nut{MasterPass} }
+               upsmon master
+
+       [upsslave]
+               password  = { $nut{SlavePass} }
+               upsmon slave
+

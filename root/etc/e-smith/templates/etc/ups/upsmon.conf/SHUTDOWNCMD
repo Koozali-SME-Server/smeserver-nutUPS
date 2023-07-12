@@ -1,0 +1,1 @@
+SHUTDOWNCMD "/sbin/e-smith/signal-event halt"

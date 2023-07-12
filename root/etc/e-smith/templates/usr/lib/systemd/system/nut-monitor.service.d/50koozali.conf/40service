@@ -1,0 +1,4 @@
+[Service]
+ExecStartPre=
+ExecStartPre=-/usr/bin/systemd-tmpfiles --create /usr/lib/tmpfiles.d/nut-run.conf
+ExecStartPre=/sbin/e-smith/service-status nut
