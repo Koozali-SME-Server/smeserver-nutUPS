@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-nutUPS
+# Makefile for source rpm: smeserver-nutUPS
 # $Id: Makefile,v 1.1 2016/02/05 22:19:01 stephdl Exp $
-NAME := e-smith-nutUPS
+NAME := smeserver-nutUPS
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common

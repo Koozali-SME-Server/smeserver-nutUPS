@@ -1,10 +1,10 @@
 # $Id: e-smith-nutUPS.spec,v 1.16 2022/12/26 03:29:15 jpp Exp $
 
 Summary: SME server - nut UPS interaction module
-%define name e-smith-nutUPS
+%define name smeserver-nutUPS
 Name: %{name}
 %define version 2.6.0
-%define release 14
+%define release 15
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -19,11 +19,15 @@ BuildArchitectures: noarch
 BuildRequires: e-smith-devtools
 AutoReqProv: no
 
+Provides: e-smith-nutUPS
 %description
 A module which configures the Network UPS Tools suite for operation with
 the SME server software.
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-15.sme
+- Rename to smeserver-nutUPS [SME: 12359]
+
 * Wed Jul 12 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 2.6.0-14.sme
 - Roll up patches and move to git repo [SME: 12338]
 
