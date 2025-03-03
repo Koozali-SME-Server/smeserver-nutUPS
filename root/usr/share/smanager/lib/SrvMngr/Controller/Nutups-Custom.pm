@@ -77,7 +77,7 @@ my $cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
 			#'Data1'=>'Data for STATUS', #Example
 			# fields from Inputs in STATUS $fields['STATUS']
 			'UPSStatus'=>$c->get_ups_status(),
-			
+			'ups_data' => $c->get_ups_status_as_hash()
 		);
 		return %ret;
 	}
@@ -237,6 +237,16 @@ sub get_ups_status {
 	} else {
 		return $c->get_status_from_device($cdb->get_prop('nut','SlaveUPS','apc@192.168.1.99'));
 	}
+}
+
+sub get_ups_status_as_hash {
+	$c = shift;
+	$string = $c->get_ups_status();
+	my %hash;
+	while ($string =~ /^(.+?):\s*(.+)$/mg) {
+		$hash{$1} = $2;
+	}
+	return \%hash
 }
 
 sub get_status_from_device {

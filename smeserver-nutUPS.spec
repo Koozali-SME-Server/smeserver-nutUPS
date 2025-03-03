@@ -4,7 +4,7 @@ Summary: SME server - nut UPS interaction module
 %define name smeserver-nutUPS
 Name: %{name}
 %define version 11.0.0
-%define release 6
+%define release 7
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -25,6 +25,9 @@ A module which configures the Network UPS Tools suite for operation with
 the SME server software.
 
 %changelog
+* Mon Mar 03 2025 Brian Read <brianr@koozali.org> 11.0.0-7.sme
+- Enhance UPS Status screen [SME: ]
+
 * Mon Mar 03 2025 Brian Read <brianr@koozali.org> 11.0.0-6.sme
 - Add in SM2 NutUPS configuration and status panel [SME: 12949]
 

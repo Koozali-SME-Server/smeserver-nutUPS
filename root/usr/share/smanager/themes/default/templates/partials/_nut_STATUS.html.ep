@@ -35,13 +35,17 @@
 		<p class='paragraph para1'>
 			%=l('nut_Descriptive_paragraph')
 		</p>
-	
+
+<!--
 		<span class=label>
 			%=l('nut_Status_(from_upsc)')
 		</span><span class=data>
 			% param 'UPSStatus' => $nut_data->{UPSStatus} unless param 'UPSStatus';
 			%= text_area 'UPSStatus', cols=>55, rows=>35, Readonly=>'true'
 		</span><br>
+-->
+		
+		%= include 'partials/_nut_UPS_STATUS'
 	
 		%# Probably finally by a submit.
 	%end    
