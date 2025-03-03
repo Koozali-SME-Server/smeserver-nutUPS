@@ -1,0 +1,44 @@
+.ups-status-page {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.ups-status-page h1 {
+    color: #2c3e50;
+}
+
+.ups-status-page .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.ups-status-page .card {
+    background: #f9f9f9;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.ups-status-page h2 {
+    color: #3498db;
+    margin-top: 0;
+}
+
+.ups-status-page table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ups-status-page td {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.ups-status-page td:first-child {
+    font-weight: bold;
+}
