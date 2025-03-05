@@ -7,7 +7,7 @@
 'nut_Descriptive_paragraph' => 'Descriptive paragraph',
 'nut_MasterUPS_UPSNAME@IP' => 'UPS name@localhost',
 'nut_SlaveUPS_UPSNAME@IP' => 'Slave->Master UPSNAME@IP',
-'nut_MasterUPS_Password' => Local server password',
+'nut_MasterUPS_Password' => 'Local server password',
 'nut_SlaveUPS_Password' => 'Slaves Password ->Server',
 'nut_Nut_status' => 'Nut status',
 'nut_Configure_NutUPS' => 'Configure NutUPS',
