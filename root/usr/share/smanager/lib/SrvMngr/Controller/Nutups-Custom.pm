@@ -48,9 +48,12 @@ my $cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
 		if (! TRUE) #validate $c->param('status')
 			{$ret .= 'Validation for status failed';}	
 		if (! TRUE) #validate $c->param('Nutmode')
-			{$ret .= 'Validation for Nutmode failed';}	
+			{$ret .= 'Validation for Nutmode failed';}
+#do we want the Slave validated ? we should just display read only	
 		if (! TRUE) #validate $c->param('SlaveUPS_Name')
-			{$ret .= 'Validation for SlaveUPS_Name failed';}	
+			{$ret .= 'Validation for SlaveUPS_Name failed';}
+    if (! TRUE) #validate $c->param('ClientUPS_Name')
+      {$ret .= 'Validation for ClientUPS_Name failed';}	
 		if (! TRUE) #validate $c->param('MasterUPS_Name')
 			{$ret .= 'Validation for MasterUPS_Name failed';}	
 		if (! TRUE) #validate $c->param('UPS_Model')
@@ -88,13 +91,19 @@ my $cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
 		$cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
 		my %ret = (
 			'Data1'=>'Data for CONFIG', #Example
+      'localip'=>$cdb->get_value('LocalIP'),
 			# fields from Inputs in CONFIG $fields['CONFIG']
 			'status'=>$cdb->get_prop('nut', 'status', 'disabled'),
 			'Nutmode'=>$cdb->get_prop('nut', 'mode', 'standalone'),
-			'SlaveUPS_Name'=>$cdb->get_prop('nut', 'SlaveUPS', 'ups@IPaddress'),
-			'MasterUPS_Name'=>$cdb->get_prop('nut', 'MasterUPS', 'ups@localhost'),
-			'UPS_Model'=>$cdb->get_prop('nut', 'Model', 'usbhid-ups'),
-			'UPS_Device'=>$cdb->get_prop('nut', 'Device', 'auto'),
+			#'SlaveUPS_Name'=>$cdb->get_prop('nut', 'SlaveUPS'),
+      'ClientUPS_Name'=>$cdb->get_prop('nut', 'ClientUPS'),
+      'ClientUPS_User'=>$cdb->get_prop('nut', 'ClientUser'),
+      'ClientUPS_Pass'=>$cdb->get_prop('nut', 'ClientPass'),
+      'SlaveUPS_Pass'=>$cdb->get_prop('nut', 'SlavePass'),
+			'MasterUPS_Name'=>$cdb->get_prop('nut', 'MasterUPS'),
+      # TODO migrate to nut-driver@ups entry
+			'UPS_Model'=>$cdb->get_prop('nut', 'Model') || 'usbhid-ups',
+			'UPS_Device'=>$cdb->get_prop('nut', 'Device')|| 'auto',
 			'UPS_gen_Type'=>$cdb->get_prop('nut', 'Type', ''),
 			'UPS_gen_Mfr'=>$cdb->get_prop('nut', 'mfr', ''),
 			'UPS_gen_Model'=>$cdb->get_prop('nut', 'mdl', ''),
@@ -137,7 +146,7 @@ my $cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
 		my $dbkey = 'ChangeThis';
 		# To make it write to DB as comment, delete this (regex) string in each if statement "TRUE\) \#copy or perform with value: .* e.g."
 		
-		if (! TRUE) #copy or perform with value: UPSStatus e.g. $db->set_prop($dbkey,'UPSStatus',$c->param('UPSStatus'),type=>'service'))
+		if (! TRUE) #copy or perform with value: UPSStatus e.g. $db->set_prop($dbkey,'UPSStatus',$c->param('UPSStatus')))
 			{$ret .= 'Perform/save failed for UPSStatus';}
 		if ($ret eq "") {$ret = 'ok';}
 		return $ret;
@@ -150,42 +159,61 @@ my $cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
 		$cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
 		my $db = $cdb; #maybe one of the others
 		my $dbkey = 'nut';
+    my $driverkey = 'nut-driver@UPS';
 		# To make it write to DB as comment, delete this (regex) string in each if statement "TRUE\) \#copy or perform with value: .* e.g."
 		
-		if (!$db->set_prop($dbkey,'status',$c->param('status'),type=>'service'))
+		if (!$db->set_prop($dbkey,'status',$c->param('status')))
 			{$ret .= 'Perform/save failed for status';}
-		if (!$db->set_prop($dbkey,'mode',$c->param('Nutmode'),type=>'service'))
+		if (!$db->set_prop($dbkey,'mode',$c->param('Nutmode')))
 			{$ret .= 'Perform/save failed for Nutmode';}
-		if (! $db->set_prop($dbkey,'SlaveUPS',$c->param('SlaveUPS_Name'),type=>'service'))
-			{$ret .= 'Perform/save failed for SlaveUPS_Name';}
-		if (! $db->set_prop($dbkey,'MasterUPS',$c->param('MasterUPS_Name'),type=>'service'))
+    # let only save info regarding the current mode
+
+    # if client mode
+		if (! $db->set_prop($dbkey,'ClientUPS',$c->param('ClientUPS_Name')))
+			{$ret .= 'Perform/save failed for ClientUPS_Name';}
+		if (! $db->set_prop($dbkey,'MasterUPS',$c->param('MasterUPS_Name')))
 			{$ret .= 'Perform/save failed for MasterUPS_Name';}
-		if (! $db->set_prop($dbkey,'SlavePass',$c->param('SlaveUPS_Pass'),type=>'service'))
-			{$ret .= 'Perform/save failed for SlaveUPS_Pass';}
-		if (! $db->set_prop($dbkey,'MasterPass',$c->param('MasterUPS_Pass'),type=>'service'))
-			{$ret .= 'Perform/save failed for MasterUPS_Pass';}
-		if (! $db->set_prop($dbkey,'Model',$c->param('UPS_Model'),type=>'service'))
+    if (! $db->set_prop($dbkey,'ClientUser',$c->param('ClientUPS_User')))
+      {$ret .= 'Perform/save failed for ClientUPS_USer';}
+		if (! $db->set_prop($dbkey,'ClientPass',$c->param('ClientUPS_Pass')))
+			{$ret .= 'Perform/save failed for ClientUPS_Pass';}
+
+    # if not client mode
+		if (! $db->set_prop($dbkey,'Model',$c->param('UPS_Model')))
 			{$ret .= 'Perform/save failed for UPS_Model';}
-		if (! $db->set_prop($dbkey,'Device',$c->param('UPS_Device'),type=>'service'))
+		if (! $db->set_prop($dbkey,'Device',$c->param('UPS_Device')))
 			{$ret .= 'Perform/save failed for UPS_Device';}
-		if (! $db->set_prop($dbkey,'Type',$c->param('UPS_gen_Type'),type=>'service'))
+		if (! $db->set_prop($dbkey,'Type',$c->param('UPS_gen_Type')))
 			{$ret .= 'Perform/save failed for UPS_gen_Type';}
-		if (! $db->set_prop($dbkey,'mfr',$c->param('UPS_gen_Mfr'),type=>'service'))
+		if (! $db->set_prop($dbkey,'mfr',$c->param('UPS_gen_Mfr')))
 			{$ret .= 'Perform/save failed for UPS_gen_Mfr';}
-		if (! $db->set_prop($dbkey,'mdl',$c->param('UPS_gen_Model'),type=>'service'))
+		if (! $db->set_prop($dbkey,'mdl',$c->param('UPS_gen_Model')))
 			{$ret .= 'Perform/save failed for UPS_gen_Model';}
+
+#changes from sme10 to sme11
+# slave/master is changed to secondary/primary (upstream) should bite the bullet rather sooner than latter
+# we move most properties from nut to nut-driver@UPS, nut-driver@UPS1  (we only handle nut-driver@UPS in panel)
+# we remove Master property (redundant)
+# we add mode property, we have 3 modes : 
+# standalone uses primary pass  
+# nethserver uses primary pass
+# netclient uses secondary pass
+
+
+#TODO check if still needed  :
+
 		if ($ret eq "") {
 			$ret = 'ok';
 			#and set Master and access properties according to values
 			if ($db->get_prop($dbkey,"mode",'standalone') eq 'netclient'){
-				$db->set_prop($dbkey,'Master','no',type=>'service');
+				$db->set_prop($dbkey,'Master','no');
 			} else {
-				$db->set_prop($dbkey,'Master','yes',type=>'service');
+				$db->set_prop($dbkey,'Master','yes');
 			}
 			if ($db->get_prop($dbkey,"mode",'standalone') eq 'netserver'){
-				$db->set_prop($dbkey,'access','private',type=>'service');
+				$db->set_prop($dbkey,'access','private');
 			} else {
-				$db->set_prop($dbkey,'access','localhost',type=>'service');
+				$db->set_prop($dbkey,'access','localhost');
 			}
 			#And run signal-event to apply templates for config files and start task.
 			my @result = qx{/usr/sbin/e-smith/signal-event smeserver-nutUPS-update};
@@ -230,12 +258,10 @@ sub get_ups_status {
 	my $nutmode = $cdb->get_prop('nut', 'mode','standalone');
 	if ($cdb->get_prop('nut', 'status', 'disabled') eq 'disabled'){
 		return $c->l('nut_status_is_disabled')
-	} elsif ($nutmode eq 'standalone'){
-		return $c->get_status_from_device($cdb->get_prop('nut','MasterUPS','ups@localhost'));
-	} elsif ($nutmode eq 'netserver'){
-		return $c->get_status_from_device($cdb->get_prop('nut','MasterUPS','ups@localhost'));
+	} elsif ($nutmode eq 'netclient'){
+    return $c->get_status_from_device($cdb->get_prop('nut','ClientUPS'));
 	} else {
-		return $c->get_status_from_device($cdb->get_prop('nut','SlaveUPS','apc@192.168.1.99'));
+		return $c->get_status_from_device($cdb->get_prop('nut','MasterUPS'));
 	}
 }
 

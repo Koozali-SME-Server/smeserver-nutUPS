@@ -1,8 +1,18 @@
+       [upsprimary]
+               password  = { $nut{PrimaryPass} }
+               upsmon primary
+
+       [upssecondary]
+               password  = { $nut{SecondaryPass} }
+               upsmon secondary
+{
+# we keep those two for backward compatibility pre SME11
+}
        [upsmaster]
-               password  = { $nut{MasterPass} }
-               upsmon master
+               password  = { $nut{PrimaryPass} }
+               upsmon primary
 
        [upsslave]
-               password  = { $nut{SlavePass} }
-               upsmon slave
+               password  = { $nut{SecondaryPass} }
+               upsmon secondary
 

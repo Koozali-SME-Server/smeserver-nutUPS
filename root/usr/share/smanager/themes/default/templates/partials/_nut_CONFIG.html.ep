@@ -13,7 +13,7 @@
 		</pre>
 	% }
 	% my $btn = l('nut_APPLY');
-	%= form_for "nutupsu" => (method => 'POST') => begin
+	%= form_for "nutupsu" => (method => 'POST') => (autocomplete => "off" ) => begin
 		% param 'trt' => $nut_data->{trt} unless param 'trt';
 		%= hidden_field 'trt' => $nut_data->{trt}
 		%# Inputs etc in here.
@@ -40,20 +40,28 @@
 	
 		<div class=masterups>
 			<h2 class='subh3'><%=l('nut_if_Net_Server')%></h2>
-		
-			<p><span class=label>
-				%=l('nut_MasterUPS_UPSNAME@IP')
-			</span><span class=data>
-				% param 'MasterUPS_Name' => $nut_data->{MasterUPS_Name} unless param 'MasterUPS_Name';
-				%= text_field 'MasterUPS_Name', size => '50', class => 'textinput MasterUPS_Name' , pattern=>'.*' , placeholder=>'ups@localhost'
-			<br></span></p>
-		
-			<p><span class='label'>
-				%=l('nut_MasterUPS_Password')
-			</span><span class=data>
-				% param 'MasterUPS_Password' => $nut_data->{MasterUPS_Password} unless param 'MasterUPS_Password';
-				%=password_field 'MasterUPS_Password', class => 'pass6 sme-password'
-			</span></p>
+		   
+      <div class=secondaryups>
+				<p><span class=label>
+					%=l('nut_MasterUPS_UPSNAME@IP')
+				</span><span class=data>
+					% param 'MasterUPS_Name' => $nut_data->{MasterUPS_Name} unless param 'MasterUPS_Name';
+					%= 'ups@'. $nut_data->{'localip'}
+				<br></span></p>
+
+				<p><span class='label'>
+					%=l('nut_SlaveUPS_User')
+				</span><span class=data>
+					%=  'upssecondary'
+				</span></p>
+
+			
+				<p><span class='label'>
+					%=l('nut_SlaveUPS_Password')
+				</span><span class=data>
+					<%= $nut_data->{'SlaveUPS_Pass'}%>
+				</span></p>
+      </div>
 			
 			<p><span class=label>
 				%=l('nut_UPS_Model')
@@ -77,14 +85,21 @@
 				%=l('nut_SlaveUPS_UPSNAME@IP')
 			</span><span class=data>
 				% param 'SlaveUPS_Name' => $nut_data->{SlaveUPS_Name} unless param 'SlaveUPS_Name';
-				%= text_field 'SlaveUPS_Name', size => '50', class => 'textinput SlaveUPS_Name' , pattern=>'.*' , placeholder=>'upsname@IP'
+				%= text_field 'SlaveUPS_Name', size => '50', class => 'textinput SlaveUPS_Name' , pattern=>'.*' , placeholder=>'upsname@IP[:port]'
 			<br></span></p>
 		
+      <p><span class='label'>
+        %=l('nut_ClientUPS_Username')
+      </span><span class=data>
+        % param 'ClientUPS_User' => $nut_data->{ClientUPS_User} unless param 'ClientUPS_User';
+        %=text_field 'ClientUPS_User', class => 'textinput'
+      </span></p>
+
 			<p><span class='label'>
-				%=l('nut_SlaveUPS_Password')
+				%=l('nut_ClientUPS_Password')
 			</span><span class=data>
-				% param 'SlaveUPS_Password' => $nut_data->{SlaveUPS_Password} unless param 'SlaveUPS_Password';
-				%=password_field 'SlaveUPS_Password', class => 'pass4 sme-password'
+				% param 'ClientUPS_Pass' => $nut_data->{ClientUPS_Pass} unless param 'ClientUPS_Pass';
+				%=password_field 'ClientUPS_Pass', class => 'pass4 sme-password', autocomplete => 'off'
 			</span></p>
 		</div>
 	

@@ -4,7 +4,7 @@ Summary: SME server - nut UPS interaction module
 %define name smeserver-nutUPS
 Name: %{name}
 %define version 11.0.0
-%define release 8
+%define release 9
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -12,7 +12,8 @@ Group: Networking/Daemons
 Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
-Requires: nut nut-client 
+Requires: nut >= 2.8.2
+Requires: nut-client 
 Obsoletes: neon <= 0.25.5
 Requires: smeserver-lib >= 1.15.1-16
 BuildArchitectures: noarch
@@ -25,6 +26,13 @@ A module which configures the Network UPS Tools suite for operation with
 the SME server software.
 
 %changelog
+* Tue Mar 18 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-9.sme
+- update config for Nut 2.8.2 [SME: 12657]
+  TODO review master/slave mode
+  TODO convert master/slave to primary/secondary
+  TODO convert to new config data + migrate 
+  TODO event and action
+
 * Wed Mar 05 2025 Brian Read <brianr@koozali.org> 11.0.0-8.sme
 - typo in lex file [SME: 12949]
 

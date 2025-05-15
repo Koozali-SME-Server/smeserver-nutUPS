@@ -1,7 +1,14 @@
 {
-    if ( ($nut{Master} || 'yes') ne 'no' ) {
-	$OUT = "MONITOR UPS\@localhost 1 upsmaster $nut{MasterPass} master";
-    } else {
-	$OUT = "MONITOR $nut{SlaveUPS} 1 upsslave $nut{SlavePass} slave";
-    }
+			if ( ($nut{Mode} || 'standalone') eq 'netclient' ) {
+				$OUT = "MONITOR $nut{ClientUPS} 1  $nut{ClientUser}  $nut{ClientPass} secondary";
+			} else {
+				my @upses = grep(/^nut-driver\@[a-zA-Z0-9_-]+$/, $DB->keys);
+				my $size = scalar(@upses);
+				foreach my $ups ( sort {$a cmp $b} @upses )
+				{
+					my ($upsname) = $ups =~ /^nut-driver\@([a-zA-Z0-9_-]+)$/ ; 
+					$OUT .= "MONITOR $upsname\@localhost 1 upsprimary $nut{PrimaryPass} primary";
+					$OUT .= "\n" if --$size >=1;
+				}
+			}
 }

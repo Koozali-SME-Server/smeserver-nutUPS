@@ -1,16 +1,26 @@
 # nut UPS specific subservices
 {
 $nutstatus = $nut{status} || 'disabled';
-$master = $nut{Master} || 'yes';
+$mode = $nut{Mode} || 'standalone';
+my @upses = grep(/^nut-driver\@[a-zA-Z0-9_-]+$/, $DB->keys);
 
 if ($nutstatus eq 'enabled') {
-	$OUT .= "enable	nut-server.service\n" if ($master eq  'yes');
-	$OUT .= "disable nut-server.service\n" unless ($master eq  'yes');
-	$OUT .= "enable	nut-monitor.service\n";
+        $OUT .= "enable nut-server.service\n" if ($mode ne 'netclient');
+        $OUT .= "disable nut-server.service\n" unless ($mode eq 'netclient');
+        $OUT .= "enable nut-monitor.service\n";
+        foreach my $ups ( sort {$a cmp $b} @upses )
+        {
+          $OUT .= "enable $ups.service\n";
+        }
   }
 else
   {
         $OUT .= "disable nut-server.service\n";
         $OUT .= "disable nut-monitor.service\n";
+        foreach my $ups ( sort {$a cmp $b} @upses )
+        {
+          $OUT .= "disable $ups.service\n";
+        }
   }
 }
+
