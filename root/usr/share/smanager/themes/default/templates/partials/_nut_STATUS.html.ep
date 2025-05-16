@@ -44,6 +44,29 @@
 			%= text_area 'UPSStatus', cols=>55, rows=>35, Readonly=>'true'
 		</span><br>
 -->
+
+      % if ($nut_data->{Nutmode} eq "nutserver") {
+      <div class=secondaryups>
+        <p><span class=label>
+          %=l('nut_MasterUPS_UPSNAME@IP')
+        </span><span class=data>
+          % param 'MasterUPS_Name' => $nut_data->{MasterUPS_Name} unless param 'MasterUPS_Name';
+          %= 'ups@'. $nut_data->{'localip'}
+        <br></span></p>
+
+        <p><span class='label'>
+          %=l('nut_SlaveUPS_User')
+        </span><span class=data>
+          %=  'upssecondary'
+        </span></p>
+
+        <p><span class='label'>
+          %=l('nut_SlaveUPS_Password')
+        </span><span class=data>
+          <%= $nut_data->{'SlaveUPS_Pass'}%>
+        </span></p>
+      </div>
+      % }
 		
 		%= include 'partials/_nut_UPS_STATUS'
 	
