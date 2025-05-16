@@ -4,7 +4,7 @@
 #if MODE = netclient only enable monitor
 
 # calling this script to configure unit and drivers
-if [[ $(config getprop nut status || echo "disabled") == "disabled" ]] ; then
+if [[ $(/sbin/e-smith/config getprop nut status || echo "disabled") == "disabled" ]] ; then
 	# disable server
 	# leave monitor as is, we might want to monitor an external ups ?
 	# get_all_by_prop filter nut-driver@ and foreach $UPS disabled 

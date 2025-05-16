@@ -159,7 +159,7 @@ my $cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
 		$cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
 		my $db = $cdb; #maybe one of the others
 		my $dbkey = 'nut';
-    my $driverkey = 'nut-driver@UPS';
+    my $driverkey = 'nut-driver@ups';
 		# To make it write to DB as comment, delete this (regex) string in each if statement "TRUE\) \#copy or perform with value: .* e.g."
 		
 		if (!$db->set_prop($dbkey,'status',$c->param('status')))
