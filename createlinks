@@ -18,7 +18,7 @@ foreach (qw(bootstrap-console-save console-save smeserver-nutUPS-update nut-conf
 my $event= "nut-conf";
 event_link("nut-config-drivers", $event, "50");
 event_link("systemd-default", $event, "88");
-safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-driver@NUT");
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-driver\@nut");
 safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-monitor");
 safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-server");
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/masq");
@@ -26,7 +26,7 @@ templates2events("/etc/rc.d/init.d/masq", $event);
 
 
 $event="smeserver-nutUPS-update";
-safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-driver@NUT");
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-driver\@nut");
 safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-monitor");
 safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-server");
 templates2events("/etc/systemd/system-preset/49-koozali.preset", $event);
