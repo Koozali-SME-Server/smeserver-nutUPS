@@ -1,18 +1,33 @@
 #!/bin/bash
 
-#if MODE = netserver then access should be private
-#if MODE = netclient only enable monitor
+# another script is called before template-expand to set services
+# this script is called to run /usr/libexec/nut-driver-enumerator.sh and start/stop drivers
+# then traditionnal services2adjust
 
-# calling this script to configure unit and drivers
-if [[ $(/sbin/e-smith/config getprop nut status || echo "disabled") == "disabled" ]] ; then
-	# disable server
-	# leave monitor as is, we might want to monitor an external ups ?
-	# get_all_by_prop filter nut-driver@ and foreach $UPS disabled 
-	exit 0;
-fi
-# nut is enabled 
-# enable nut-monitor
-# enable nut-server "enable	nut-server.service\n" if ($master eq  'yes');
-# get_all_by_prop filter nut-driver@ and foreach $UPS enable.
-
+# enumerate / configure drivers
 /usr/libexec/nut-driver-enumerator.sh
+
+event=$1
+
+if [[ $i == "post-upgrade" ]] ; then 
+	exit 0
+fi
+
+if [[ $i == "bootstrap-console-save" ]] ; then
+        exit 0
+fi
+
+if [[ $(/sbin/e-smith/config getprop nut status || echo "disabled") == "disabled" ]] ; then
+	# if disabled stop them 
+	for OUTPUT in $(/sbin/e-smith/config keys|grep nut-driver)
+	 do
+	    /usr/bin/systemctl stop $OUTPUT
+	done
+      	exit 0
+fi
+
+# if we are there we want to restart / start them
+for OUTPUT in $(/sbin/e-smith/config keys|grep nut-driver)
+ do
+    /usr/bin/systemctl restart $OUTPUT
+done

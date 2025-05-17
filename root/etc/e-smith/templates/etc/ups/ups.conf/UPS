@@ -3,12 +3,13 @@
     foreach my $ups ( sort {$a cmp $b} @upses )
     {
 	my $nnut = ${$ups};
+        my ($name )= $ups =~ /^nut-driver\@(.*)$/ ;
 	my $model = $nnut{Model} || "usbhid-ups";
 	my $device = $nnut{Device} || "auto"; #"/var/lib/ups/hiddev0";
 	my $type = $nnut{Type};
 	my $mfr = $nnut{mfr};
 	my $mdl = $nnut{mdl};
-	$OUT .= "[UPS]\n";
+	$OUT .= "[$name]\n";
 	$OUT .= "\tdriver = $model\n";
 	if  ($model eq 'genericups')
 	{ 
