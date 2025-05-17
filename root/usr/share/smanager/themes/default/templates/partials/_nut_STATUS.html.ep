@@ -45,6 +45,12 @@
 		</span><br>
 -->
 
+    <span class=label>
+      %=l('nut_Nut_mode')
+    </span><span class=data>
+      %= $nut_data->{Nutmode} 
+    </span><br>
+
       % if ($nut_data->{Nutmode} eq "nutserver") {
       <div class=secondaryups>
         <p><span class=label>

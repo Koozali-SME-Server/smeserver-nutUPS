@@ -1,22 +1,24 @@
 {
     my @upses = grep(/^nut-driver\@[a-zA-Z0-9_-]+$/, $DB->keys);
     foreach my $ups ( sort {$a cmp $b} @upses )
-    {
-	my $nnut = ${$ups};
-        my ($name )= $ups =~ /^nut-driver\@(.*)$/ ;
-	my $model = $nnut{Model} || "usbhid-ups";
-	my $device = $nnut{Device} || "auto"; #"/var/lib/ups/hiddev0";
-	my $type = $nnut{Type};
-	my $mfr = $nnut{mfr};
-	my $mdl = $nnut{mdl};
-	$OUT .= "[$name]\n";
-	$OUT .= "\tdriver = $model\n";
-	if  ($model eq 'genericups')
-	{ 
-		$OUT .= "\tupstype = $type\n" if defined $type;
-		$OUT .= "\tmfr = $mfr\n" if defined $mfr;
-		$OUT .= "\tmodel = $mdl\n" if defined $mdl;
+	{
+		my $nnut = ${$ups};
+		my $status = $nnut{status} || "disabled";
+		next if $status eq "disabled";
+		my ($name )= $ups =~ /^nut-driver\@(.*)$/ ;
+		my $model = $nnut{Model} || "usbhid-ups";
+		my $device = $nnut{Device} || "auto"; #"/var/lib/ups/hiddev0";
+		my $type = $nnut{Type};
+		my $mfr = $nnut{mfr};
+		my $mdl = $nnut{mdl};
+		$OUT .= "[$name]\n";
+		$OUT .= "\tdriver = $model\n";
+		if  ($model eq 'genericups')
+		{ 
+			$OUT .= "\tupstype = $type\n" if defined $type;
+			$OUT .= "\tmfr = $mfr\n" if defined $mfr;
+			$OUT .= "\tmodel = $mdl\n" if defined $mdl;
+		}
+		$OUT .= "\tport = $device\n";
 	}
-	$OUT .= "\tport = $device\n";
-    }
 }

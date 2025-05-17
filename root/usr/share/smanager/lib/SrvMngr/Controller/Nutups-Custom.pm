@@ -247,7 +247,7 @@ sub get_model_options {
 sub get_ups_status {
 	my $c = shift;
 	$cdb = esmith::ConfigDB->open()   || die("Couldn't open config db");
-	my $nutmode = $cdb->get_prop('nut', 'Mode','standalone');
+	my $nutmode = $cdb->get_prop('nut', 'Mode') || 'standalone';
 	if ($cdb->get_prop('nut', 'status', 'disabled') eq 'disabled'){
 		return $c->l('nut_status_is_disabled')
 	} elsif ($nutmode eq 'netclient'){
