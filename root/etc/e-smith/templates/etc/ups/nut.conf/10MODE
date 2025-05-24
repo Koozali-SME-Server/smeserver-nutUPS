@@ -3,5 +3,5 @@ MODE={
  return "none" unless ( ($nut{"status"}||"disabled") eq "enabled");
  # if Master no => netclient
  # if Master yes => standalone or netserver
- $nut{mode} || "standalone";
+ $nut{Mode} || "standalone";
 }

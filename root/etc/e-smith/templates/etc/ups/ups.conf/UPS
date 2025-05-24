@@ -7,15 +7,14 @@
     my @upses = grep(/^nut-driver\@[a-zA-Z0-9_-]+$/, $DB->keys);
     foreach my $ups ( sort {$a cmp $b} @upses )
 	{
-		my $nnut = ${$ups};
-		my $status = $nnut{status} || "disabled";
+		my $status = ${"$ups"}{status} || "disabled";
 		next if $status eq "disabled";
 		my ($name )= $ups =~ /^nut-driver\@(.*)$/ ;
-		my $model = $nnut{Model} || "usbhid-ups";
-		my $device = $nnut{Device} || "auto"; #"/var/lib/ups/hiddev0";
-		my $type = $nnut{Type};
-		my $mfr = $nnut{mfr};
-		my $mdl = $nnut{mdl};
+		my $model = ${"$ups"}{Model} || "usbhid-ups";
+		my $device = ${"$ups"}{Device} || "auto"; #"/var/lib/ups/hiddev0";
+		my $type = ${"$ups"}{Type};
+		my $mfr = ${"$ups"}{mfr};
+		my $mdl = ${"$ups"}{mdl};
 		$OUT .= "[$name]\n";
 		$OUT .= "\tdriver = $model\n";
 		if  ($model eq 'genericups')
