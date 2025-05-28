@@ -34,6 +34,7 @@ safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-
 safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-monitor");
 safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/nut-server");
 templates2events("/etc/systemd/system-preset/49-koozali.preset", $event);
+templates2events("/etc/rsyslog.conf", $event);
 event_link("nut-config", $event, "4");
 event_link("nut-config-drivers", $event, "50");
 event_link("systemd-default", $event, "88");

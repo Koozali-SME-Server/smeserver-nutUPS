@@ -1,0 +1,5 @@
+#nut / UPS we only use journalctl
+:programname, isequal, "nut-monitor" stop
+:programname, isequal, "nut-server" stop
+:programname, startswith, "nut-driver" stop
+
