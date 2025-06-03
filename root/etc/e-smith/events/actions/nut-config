@@ -23,7 +23,7 @@ fi
 # nut is enabled
 
 # we set services depending on Mode
-Mode=$(/sbin/e-smith/config getprop nut Mode || echo "standelone")
+Mode=$(/sbin/e-smith/config getprop nut Mode || echo "standalone")
 if [[ $Mode == "netserver" ]] ; then
     /sbin/e-smith/config setprop nut-server status enabled
     /sbin/e-smith/config setprop nut access private
