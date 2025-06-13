@@ -116,7 +116,7 @@ our $cdb;
 		my $c = shift;
 		my $selected = shift; #Parameter is name of selected row.
 		my $is_new_record = shift; #Indicates new record required (defaults)
-		my %ret = {};
+		my %ret = ();
 		return %ret;
 	}
 
@@ -124,7 +124,7 @@ our $cdb;
 		my $c = shift;
 		my $selected = shift; #Parameter is name of selected row.
 		my $is_new_record = shift; #Indicates new record required (defaults)
-		my %ret = {};
+		my %ret = ();
 		return %ret;
 	}
 
