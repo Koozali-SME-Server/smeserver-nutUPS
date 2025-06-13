@@ -5,7 +5,7 @@ package SrvMngr::Controller::Nutups;
 #----------------------------------------------------------------------
 # heading     : System
 # description : NutUPS configuration
-# navigation  : 4000 700
+# navigation  : 4000 900
 #
 # name : nutups,    method : get,   url : /nutups,   ctlact : Nutups#main
 # name : nutupsu,   method : post,  url : /nutupsu,  ctlact : Nutups#do_update
