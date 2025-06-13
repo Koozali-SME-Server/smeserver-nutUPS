@@ -117,7 +117,7 @@ our $cdb;
 		my $selected = shift; #Parameter is name of selected row.
 		my $is_new_record = shift; #Indicates new record required (defaults)
 		my %ret = {};
-		return $ret;
+		return %ret;
 	}
 
 	sub get_selected_CONFIG {
@@ -125,7 +125,7 @@ our $cdb;
 		my $selected = shift; #Parameter is name of selected row.
 		my $is_new_record = shift; #Indicates new record required (defaults)
 		my %ret = {};
-		return $ret;
+		return %ret;
 	}
 
 
