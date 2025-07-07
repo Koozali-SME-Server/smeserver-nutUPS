@@ -38,10 +38,10 @@
 			%= select_field 'Nutmode' => @Nutmode_options, class => 'input', id => 'Nutmode_select'
 		<br></span>	</p>
 	
-		<div class=masterups>
-			<h2 class='subh3'><%=l('nut_if_Net_Server')%></h2>
-		   
-      <div class=secondaryups>
+	<div class=masterups>
+ 
+		<div class=secondaryups>
+				<h2 class='subh3'><%=l('nut_if_Net_Server')%></h2>
 				<p><span class=label>
 					%=l('nut_MasterUPS_UPSNAME@IP')
 				</span><span class=data>

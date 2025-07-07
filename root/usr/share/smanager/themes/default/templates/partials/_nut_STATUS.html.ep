@@ -35,6 +35,8 @@
 		<p class='paragraph para1'>
 			%=l('nut_Descriptive_paragraph')
 		</p>
+		<br />
+
 
 <!--
 		<span class=label>
