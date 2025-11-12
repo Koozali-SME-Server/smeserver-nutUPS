@@ -153,7 +153,6 @@ sub do_update {
 						modul => $modul,
 						nut_data  => \%nut_data
 					);
-					$c->render(template => "nutups");	
 				} else {
 					$c->stash( success => $c->l('nut_STATUS_panel_action_was_successful')); #A bit bland - edit it in the lex file
 				}
@@ -170,7 +169,6 @@ sub do_update {
 						modul => $modul,
 						nut_data  => \%nut_data
 					);
-					$c->render(template => "nutups");	
 				} else {
 					$c->stash( success => $c->l('nut_CONFIG_panel_action_was_successful')); #A bit bland - edit it in the lex file
 				}
@@ -179,11 +177,7 @@ sub do_update {
 		# and call any signal-events needed
 		#TBD
 		# Setup shared data and call panel
-		if ('none' eq 'none') {
-			$nut_data{'trt'} = 'STATUS';
-		} else {
-			$nut_data{'trt'} = 'none';
-		}	
+		$nut_data{'trt'} = 'STATUS';
 		$c->do_display($nut_data{'trt'});
 	} 
 }
