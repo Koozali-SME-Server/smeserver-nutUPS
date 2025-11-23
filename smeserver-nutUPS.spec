@@ -4,7 +4,7 @@ Summary: SME server - nut UPS interaction module
 %define name smeserver-nutUPS
 Name: %{name}
 %define version 11.0.0
-%define release 22
+%define release 23
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -26,6 +26,10 @@ A module which configures the Network UPS Tools suite for operation with
 the SME server software.
 
 %changelog
+* Sun Nov 23 2025 Brian Read <brianr@koozali.org> 11.0.0-23.sme
+- Make JS more robust [SME: 13317]
+- Show current ClientUPS password in config panel [SME: 13317]
+
 * Wed Nov 12 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-22.sme
 - fix loop on failing event leading to proxy timeout [SME: 13076]
 
