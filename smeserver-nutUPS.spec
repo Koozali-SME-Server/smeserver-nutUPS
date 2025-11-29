@@ -4,7 +4,7 @@ Summary: SME server - nut UPS interaction module
 %define name smeserver-nutUPS
 Name: %{name}
 %define version 11.0.0
-%define release 23
+%define release 24
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -26,6 +26,9 @@ A module which configures the Network UPS Tools suite for operation with
 the SME server software.
 
 %changelog
+* Fri Nov 28 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-24.sme
+-  cleanup [SME: 13362]
+
 * Sun Nov 23 2025 Brian Read <brianr@koozali.org> 11.0.0-23.sme
 - Make JS more robust [SME: 13317]
 - Show current ClientUPS password in config panel [SME: 13317]

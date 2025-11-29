@@ -5,7 +5,6 @@ Before=nut-server.service
 
 [Service]
 ExecStartPre=/sbin/e-smith/service-status nut
-ExecStartPre=-/sbin/e-smith/expand-template /etc/sysconfig/ups
 ExecStartPre=-/sbin/e-smith/expand-template /etc/ups/ups.conf
 ExecStartPre=-/sbin/e-smith/expand-template /etc/ups/upsd.conf
 ExecStartPre=-/sbin/e-smith/expand-template /etc/ups/upsd.users

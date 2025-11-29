@@ -44,8 +44,6 @@ our $cdb;
 			{$ret .= 'Validation for SlaveUPS_Name failed';}
 		if (! TRUE) #validate $c->param('ClientUPS_Name')
 			{$ret .= 'Validation for ClientUPS_Name failed';}	
-		if (! TRUE) #validate $c->param('MasterUPS_Name')
-			{$ret .= 'Validation for MasterUPS_Name failed';}	
 		if (! TRUE) #validate $c->param('UPS_Model')
 			{$ret .= 'Validation for UPS_Model failed';}	
 		if (! TRUE) #validate $c->param('UPS_Device')
@@ -93,7 +91,6 @@ our $cdb;
 			'ClientUPS_User'=>$cdb->get_prop('nut', 'ClientUser'),
 			'ClientUPS_Pass'=>$cdb->get_prop('nut', 'ClientPass'),
 			'SlaveUPS_Pass'=>$cdb->get_prop('nut', 'SecondaryPass'),
-			'MasterUPS_Name'=>$cdb->get_prop('nut', 'MasterUPS'),
 			# nut-driver@ups entry
 			'UPS_Model'=>$cdb->get_prop('nut-driver@ups', 'Model') || 'usbhid-ups',
 			'UPS_Device'=>$cdb->get_prop('nut-driver@ups', 'Device')|| 'auto',
@@ -164,8 +161,6 @@ our $cdb;
 		# if client mode
 		if (! $db->set_prop($dbkey,'ClientUPS',$c->param('ClientUPS_Name')))
 			{$ret .= 'Perform/save failed for ClientUPS_Name';}
-		if (! $db->set_prop($dbkey,'MasterUPS',$c->param('MasterUPS_Name')))
-			{$ret .= 'Perform/save failed for MasterUPS_Name';}
 		if (! $db->set_prop($dbkey,'ClientUser',$c->param('ClientUPS_User')))
 			{$ret .= 'Perform/save failed for ClientUPS_USer';}
 		if (! $db->set_prop($dbkey,'ClientPass',$c->param('ClientUPS_Pass')))
