@@ -4,7 +4,7 @@ Summary: SME server - nut UPS interaction module
 %define name smeserver-nutUPS
 Name: %{name}
 %define version 11.0.0
-%define release 25
+%define release 26
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -26,11 +26,15 @@ A module which configures the Network UPS Tools suite for operation with
 the SME server software.
 
 %changelog
+* Mon Feb 02 2026 Brian Read <brianr@koozali.org> 11.0.0-26.sme
+- Comment out unused lex strings from lex file [SME: 13396]
+
 * Mon Jan 05 2026 Brian Read <brianr@koozali.org> 11.0.0-25.sme
-- add lex files for other languages [SME: ]
+- add lex files for other languages [SME: 13396]
+- Make sure all lex strings from controller and templates in lex file [SME: 13396]
 
 * Fri Nov 28 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-24.sme
--  cleanup [SME: 13362]
+- cleanup [SME: 13362]
 
 * Sun Nov 23 2025 Brian Read <brianr@koozali.org> 11.0.0-23.sme
 - Make JS more robust [SME: 13317]
