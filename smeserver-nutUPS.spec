@@ -4,7 +4,7 @@ Summary: SME server - nut UPS interaction module
 %define name smeserver-nutUPS
 Name: %{name}
 %define version 11.0.0
-%define release 26
+%define release 27
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL2.0
@@ -26,6 +26,9 @@ A module which configures the Network UPS Tools suite for operation with
 the SME server software.
 
 %changelog
+* Mon Jul 20 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-27.sme
+- fix French translation [SME: 13636]
+
 * Mon Feb 02 2026 Brian Read <brianr@koozali.org> 11.0.0-26.sme
 - Comment out unused lex strings from lex file [SME: 13396]
 
