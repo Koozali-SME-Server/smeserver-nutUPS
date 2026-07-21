@@ -11,7 +11,7 @@
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
 'nut_MasterUPS_Password' => 'Mot de passe du serveur local',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
-'nut_Nut_mode' => 'Mode dur service NutUPS',
+'nut_Nut_mode' => 'Mode du service NutUPS',
 'nut_Nut_status' => 'État du service NutUPS',
 'nut_NutUPS_configuration' => 'Configuration NutUPS',
 'nut_Save' => 'Enregistrer',
