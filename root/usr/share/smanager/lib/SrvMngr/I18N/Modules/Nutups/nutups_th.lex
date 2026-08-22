@@ -9,7 +9,7 @@
 'nut_if_Net_Client' => 'รายละเอียดไคลเอนต์สุทธิ',
 'nut_if_Net_Server' => 'รายละเอียดเซิร์ฟเวอร์เครือข่าย',
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
-'nut_MasterUPS_Password' => 'รหัสผ่านเซิร์ฟเวอร์ภายในเครื่อง',
+# ORPHANED (no longer in nutups_en.lex; kept for reference, commented out by lex-to-po.pl): 'nut_MasterUPS_Password' => 'รหัสผ่านเซิร์ฟเวอร์ภายในเครื่อง',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
 'nut_Nut_mode' => 'โหมดนัท',
 'nut_Nut_status' => 'สถานะน็อต',

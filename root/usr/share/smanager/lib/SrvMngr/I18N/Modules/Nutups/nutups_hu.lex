@@ -9,7 +9,7 @@
 'nut_if_Net_Client' => 'Hálózati kliens adatai',
 'nut_if_Net_Server' => 'Hálózati kiszolgáló adatai',
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
-'nut_MasterUPS_Password' => 'Helyi kiszolgáló jelszava',
+# ORPHANED (no longer in nutups_en.lex; kept for reference, commented out by lex-to-po.pl): 'nut_MasterUPS_Password' => 'Helyi kiszolgáló jelszava',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
 'nut_Nut_mode' => 'Dió mód',
 'nut_Nut_status' => 'Dió állapota',

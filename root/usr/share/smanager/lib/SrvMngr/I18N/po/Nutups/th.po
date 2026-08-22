@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-manager Nutups module\n"
+"POT-Creation-Date: 2026-08-22 12:11+0100\n"
+"PO-Revision-Date: 2026-08-22 12:11+0100\n"
+"Last-Translator: unassigned\n"
+"Language-Team: unassigned\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+
+msgid "nut_APPLY"
+msgstr "นำไปใช้"
+
+msgid "nut_CONFIG_panel_action_was_successful"
+msgstr "การดำเนินการบนแผง CONFIG สำเร็จแล้ว"
+
+msgid "nut_ClientUPS_Password"
+msgstr "รหัสผ่าน UPS ของไคลเอนต์"
+
+msgid "nut_ClientUPS_Username"
+msgstr "ชื่อผู้ใช้ UPS ของไคลเอนต์"
+
+msgid "nut_Configure_NutUPS"
+msgstr "กำหนดค่า NutUPS"
+
+msgid "nut_Descriptive_paragraph"
+msgstr "(en)You can use your UPS connected directly to your server in a standalone mode or you can act as a Primary whereby other servers can also react to the status of your connected UPS, or you can connect to another server as a Secondary and react to the status of the UPS connected to that server."
+
+msgid "nut_Error_Status_Report"
+msgstr "รายงานสถานะข้อผิดพลาด"
+
+msgid "nut_Manage_Nutups-config_settings:"
+msgstr "(en)Manage Nutups configuration settings"
+
+msgid "nut_MasterUPS_UPSNAME@IP"
+msgstr "(en)UPS name@localhost"
+
+msgid "nut_NutUPS_configuration"
+msgstr "การกำหนดค่า NutUPS"
+
+msgid "nut_Nut_mode"
+msgstr "โหมดนัท"
+
+msgid "nut_Nut_status"
+msgstr "สถานะน็อต"
+
+msgid "nut_STATUS_panel_action_was_successful"
+msgstr "ดำเนินการในแผงสถานะสำเร็จแล้ว"
+
+msgid "nut_Save"
+msgstr "บันทึก"
+
+msgid "nut_SlaveUPS_Password"
+msgstr "รอง->หลัก ->เซิร์ฟเวอร์"
+
+msgid "nut_SlaveUPS_UPSNAME@IP"
+msgstr "(en)Secondary->Primary UPSNAME@IP"
+
+msgid "nut_SlaveUPS_User"
+msgstr "ผู้ใช้ UPS สำรอง"
+
+msgid "nut_Status_(from_upsc)"
+msgstr "(en)Status (from running upsc)"
+
+msgid "nut_Status_Report"
+msgstr "รายงานสถานะ"
+
+msgid "nut_Status_of_the_controlled_UPS"
+msgstr "สถานะของ UPS ที่ควบคุมอยู่"
+
+msgid "nut_UPS_Device"
+msgstr "อุปกรณ์ UPS"
+
+msgid "nut_UPS_Generic_Manufacturer"
+msgstr "ผู้ผลิตทั่วไปของ UPS"
+
+msgid "nut_UPS_Generic_Model"
+msgstr "UPS รุ่นทั่วไป"
+
+msgid "nut_UPS_Generic_Type"
+msgstr "ประเภททั่วไปของ UPS"
+
+msgid "nut_UPS_Model"
+msgstr "รุ่น UPS"
+
+msgid "nut_if_Net_Client"
+msgstr "รายละเอียดไคลเอนต์สุทธิ"
+
+msgid "nut_if_Net_Server"
+msgstr "รายละเอียดเซิร์ฟเวอร์เครือข่าย"
+
+msgid "nut_if_genericups"
+msgstr "รายละเอียด UPS ทั่วไป"
+
+msgid "nut_status_is_disabled"
+msgstr "(en) Nut is disabled"

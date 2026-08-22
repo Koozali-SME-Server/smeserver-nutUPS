@@ -9,7 +9,7 @@
 'nut_if_Net_Client' => 'Netto-Clientdetails',
 'nut_if_Net_Server' => 'Netzserver-Details',
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
-'nut_MasterUPS_Password' => 'Passwort des lokalen Servers',
+# ORPHANED (no longer in nutups_en.lex; kept for reference, commented out by lex-to-po.pl): 'nut_MasterUPS_Password' => 'Passwort des lokalen Servers',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
 'nut_Nut_mode' => 'Nussmodus',
 'nut_Nut_status' => 'Nussstatus',

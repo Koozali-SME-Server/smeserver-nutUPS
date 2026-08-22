@@ -9,7 +9,7 @@
 'nut_if_Net_Client' => 'Net İstemci ayrıntıları',
 'nut_if_Net_Server' => 'Net Sunucu ayrıntıları',
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
-'nut_MasterUPS_Password' => 'Yerel sunucu parolası',
+# ORPHANED (no longer in nutups_en.lex; kept for reference, commented out by lex-to-po.pl): 'nut_MasterUPS_Password' => 'Yerel sunucu parolası',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
 'nut_Nut_mode' => 'Somun modu',
 'nut_Nut_status' => 'Somun durumu',

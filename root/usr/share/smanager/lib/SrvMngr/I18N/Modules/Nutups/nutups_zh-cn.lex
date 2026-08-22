@@ -9,7 +9,7 @@
 'nut_if_Net_Client' => '网络客户端详细信息',
 'nut_if_Net_Server' => '网络服务器详细信息',
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
-'nut_MasterUPS_Password' => '本地服务器密码',
+# ORPHANED (no longer in nutups_en.lex; kept for reference, commented out by lex-to-po.pl): 'nut_MasterUPS_Password' => '本地服务器密码',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
 'nut_Nut_mode' => '坚果模式',
 'nut_Nut_status' => '螺母状态',

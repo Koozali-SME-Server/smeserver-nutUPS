@@ -9,7 +9,7 @@
 'nut_if_Net_Client' => 'ネットクライアントの詳細',
 'nut_if_Net_Server' => 'ネットサーバーの詳細',
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
-'nut_MasterUPS_Password' => 'ローカルサーバーのパスワード',
+# ORPHANED (no longer in nutups_en.lex; kept for reference, commented out by lex-to-po.pl): 'nut_MasterUPS_Password' => 'ローカルサーバーのパスワード',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
 'nut_Nut_mode' => 'ナットモード',
 'nut_Nut_status' => 'ナットの状態',

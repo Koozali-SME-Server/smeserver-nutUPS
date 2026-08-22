@@ -9,7 +9,7 @@
 'nut_if_Net_Client' => 'Podrobnosti o omrežnem odjemalcu',
 'nut_if_Net_Server' => 'Podrobnosti o omrežnem strežniku',
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
-'nut_MasterUPS_Password' => 'Geslo lokalnega strežnika',
+# ORPHANED (no longer in nutups_en.lex; kept for reference, commented out by lex-to-po.pl): 'nut_MasterUPS_Password' => 'Geslo lokalnega strežnika',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
 'nut_Nut_mode' => 'Način matic',
 'nut_Nut_status' => 'Stanje matice',

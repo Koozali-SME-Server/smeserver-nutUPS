@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-manager Nutups module\n"
+"POT-Creation-Date: 2026-08-22 12:11+0100\n"
+"PO-Revision-Date: 2026-08-22 12:11+0100\n"
+"Last-Translator: unassigned\n"
+"Language-Team: unassigned\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+
+msgid "nut_APPLY"
+msgstr "Verkställ"
+
+msgid "nut_CONFIG_panel_action_was_successful"
+msgstr "Åtgärden i CONFIG-panelen lyckades"
+
+msgid "nut_ClientUPS_Password"
+msgstr "Klientens UPS-lösenord"
+
+msgid "nut_ClientUPS_Username"
+msgstr "Klientens UPS-användarnamn"
+
+msgid "nut_Configure_NutUPS"
+msgstr "Konfigurera NutUPS"
+
+msgid "nut_Descriptive_paragraph"
+msgstr "(en)You can use your UPS connected directly to your server in a standalone mode or you can act as a Primary whereby other servers can also react to the status of your connected UPS, or you can connect to another server as a Secondary and react to the status of the UPS connected to that server."
+
+msgid "nut_Error_Status_Report"
+msgstr "Felstatusrapport"
+
+msgid "nut_Manage_Nutups-config_settings:"
+msgstr "(en)Manage Nutups configuration settings"
+
+msgid "nut_MasterUPS_UPSNAME@IP"
+msgstr "(en)UPS name@localhost"
+
+msgid "nut_NutUPS_configuration"
+msgstr "NutUPS-konfiguration"
+
+msgid "nut_Nut_mode"
+msgstr "Nötläge"
+
+msgid "nut_Nut_status"
+msgstr "Mutterns status"
+
+msgid "nut_STATUS_panel_action_was_successful"
+msgstr "Åtgärden i STATUS-panelen lyckades"
+
+msgid "nut_Save"
+msgstr "Spara"
+
+msgid "nut_SlaveUPS_Password"
+msgstr "Sekundär->Primär ->Server"
+
+msgid "nut_SlaveUPS_UPSNAME@IP"
+msgstr "(en)Secondary->Primary UPSNAME@IP"
+
+msgid "nut_SlaveUPS_User"
+msgstr "Sekundär UPS-användare"
+
+msgid "nut_Status_(from_upsc)"
+msgstr "(en)Status (from running upsc)"
+
+msgid "nut_Status_Report"
+msgstr "Statusrapport"
+
+msgid "nut_Status_of_the_controlled_UPS"
+msgstr "Status för den styrda UPS:en"
+
+msgid "nut_UPS_Device"
+msgstr "UPS-enhet"
+
+msgid "nut_UPS_Generic_Manufacturer"
+msgstr "UPS generisk tillverkare"
+
+msgid "nut_UPS_Generic_Model"
+msgstr "UPS generisk modell"
+
+msgid "nut_UPS_Generic_Type"
+msgstr "UPS generisk typ"
+
+msgid "nut_UPS_Model"
+msgstr "UPS-modell"
+
+msgid "nut_if_Net_Client"
+msgstr "Nätklientuppgifter"
+
+msgid "nut_if_Net_Server"
+msgstr "Information om nätservern"
+
+msgid "nut_if_genericups"
+msgstr "Allmänna UPS-uppgifter"
+
+msgid "nut_status_is_disabled"
+msgstr "(en) Nut is disabled"

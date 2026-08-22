@@ -9,7 +9,7 @@
 'nut_if_Net_Client' => 'פרטי לקוח נטו',
 'nut_if_Net_Server' => 'פרטי שרת Net',
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
-'nut_MasterUPS_Password' => 'סיסמת השרת המקומי',
+# ORPHANED (no longer in nutups_en.lex; kept for reference, commented out by lex-to-po.pl): 'nut_MasterUPS_Password' => 'סיסמת השרת המקומי',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
 'nut_Nut_mode' => 'מצב אגוזים',
 'nut_Nut_status' => 'סטטוס האגוז',

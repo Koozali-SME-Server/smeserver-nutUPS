@@ -18,7 +18,7 @@
 'nut_SlaveUPS_Password' => 'Secondary->Primary ->Server',
 'nut_SlaveUPS_UPSNAME@IP' => 'Secondary->Primary UPSNAME@IP',
 'nut_SlaveUPS_User' => 'Secondary UPS user',
-# 'nut_Status_(from_upsc)' => 'Status (from running upsc)',
+'nut_Status_(from_upsc)' => 'Status (from running upsc)',
 'nut_Status_of_the_controlled_UPS' => 'Status of the controlled UPS',
 'nut_STATUS_panel_action_was_successful' => 'STATUS panel action was successful',
 'nut_Status_Report' => 'Status Report',
@@ -27,3 +27,7 @@
 'nut_UPS_Generic_Model' => 'UPS Generic Model',
 'nut_UPS_Generic_Type' => 'UPS Generic Type',
 'nut_UPS_Model' => 'UPS Model',
+
+# --- keys below auto-added by lex-to-po.pl: found via l()/maketext() in
+# controller/templates but missing from this file. Please verify wording. ---
+'nut_status_is_disabled' => 'Nut is disabled',  # AUTO-ADDED, needs review -- found at Nutups-Custom.pm:237

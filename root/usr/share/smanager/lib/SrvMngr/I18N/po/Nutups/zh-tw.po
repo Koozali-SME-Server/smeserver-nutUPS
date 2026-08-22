@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-manager Nutups module\n"
+"POT-Creation-Date: 2026-08-22 12:11+0100\n"
+"PO-Revision-Date: 2026-08-22 12:11+0100\n"
+"Last-Translator: unassigned\n"
+"Language-Team: unassigned\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh-tw\n"
+
+msgid "nut_APPLY"
+msgstr "套用"
+
+msgid "nut_CONFIG_panel_action_was_successful"
+msgstr "CONFIG 面板操作成功"
+
+msgid "nut_ClientUPS_Password"
+msgstr "客戶端 UPS 密碼"
+
+msgid "nut_ClientUPS_Username"
+msgstr "客戶 UPS 使用者名稱"
+
+msgid "nut_Configure_NutUPS"
+msgstr "設定 NutUPS"
+
+msgid "nut_Descriptive_paragraph"
+msgstr "(en)You can use your UPS connected directly to your server in a standalone mode or you can act as a Primary whereby other servers can also react to the status of your connected UPS, or you can connect to another server as a Secondary and react to the status of the UPS connected to that server."
+
+msgid "nut_Error_Status_Report"
+msgstr "錯誤狀態報告"
+
+msgid "nut_Manage_Nutups-config_settings:"
+msgstr "(en)Manage Nutups configuration settings"
+
+msgid "nut_MasterUPS_UPSNAME@IP"
+msgstr "(en)UPS name@localhost"
+
+msgid "nut_NutUPS_configuration"
+msgstr "NutUPS 設定"
+
+msgid "nut_Nut_mode"
+msgstr "堅果模式"
+
+msgid "nut_Nut_status"
+msgstr "螺母狀態"
+
+msgid "nut_STATUS_panel_action_was_successful"
+msgstr "狀態面板操作已成功"
+
+msgid "nut_Save"
+msgstr "儲存"
+
+msgid "nut_SlaveUPS_Password"
+msgstr "次要→主要→伺服器"
+
+msgid "nut_SlaveUPS_UPSNAME@IP"
+msgstr "(en)Secondary->Primary UPSNAME@IP"
+
+msgid "nut_SlaveUPS_User"
+msgstr "次要 UPS 使用者"
+
+msgid "nut_Status_(from_upsc)"
+msgstr "(en)Status (from running upsc)"
+
+msgid "nut_Status_Report"
+msgstr "狀態報告"
+
+msgid "nut_Status_of_the_controlled_UPS"
+msgstr "受控 UPS 的狀態"
+
+msgid "nut_UPS_Device"
+msgstr "UPS 裝置"
+
+msgid "nut_UPS_Generic_Manufacturer"
+msgstr "UPS 通用製造商"
+
+msgid "nut_UPS_Generic_Model"
+msgstr "UPS 通用型號"
+
+msgid "nut_UPS_Generic_Type"
+msgstr "UPS 通用類型"
+
+msgid "nut_UPS_Model"
+msgstr "UPS 型號"
+
+msgid "nut_if_Net_Client"
+msgstr "網路用戶端詳細資料"
+
+msgid "nut_if_Net_Server"
+msgstr "網路伺服器詳細資料"
+
+msgid "nut_if_genericups"
+msgstr "通用 UPS 詳細資訊"
+
+msgid "nut_status_is_disabled"
+msgstr "(en) Nut is disabled"

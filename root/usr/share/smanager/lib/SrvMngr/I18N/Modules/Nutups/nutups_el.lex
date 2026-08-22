@@ -9,7 +9,7 @@
 'nut_if_Net_Client' => 'Στοιχεία πελάτη Net',
 'nut_if_Net_Server' => 'Λεπτομέρειες διακομιστή δικτύου',
 'nut_Manage_Nutups-config_settings:' => '(en)Manage Nutups configuration settings',
-'nut_MasterUPS_Password' => 'Κωδικός πρόσβασης τοπικού διακομιστή',
+# ORPHANED (no longer in nutups_en.lex; kept for reference, commented out by lex-to-po.pl): 'nut_MasterUPS_Password' => 'Κωδικός πρόσβασης τοπικού διακομιστή',
 'nut_MasterUPS_UPSNAME@IP' => '(en)UPS name@localhost',
 'nut_Nut_mode' => 'Λειτουργία ξηρών καρπών',
 'nut_Nut_status' => 'Κατάσταση παξιμαδιού',
