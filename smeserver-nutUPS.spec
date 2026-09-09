@@ -4,7 +4,7 @@ Summary: SME server - nut UPS interaction module
 %define name smeserver-nutUPS
 Name: %{name}
 %define version 11.0.0
-%define release 30
+%define release 31
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL2.0
@@ -19,6 +19,9 @@ Requires: smeserver-lib >= 1.15.1-16
 REquires: smeserver-manager >= 11.0.0-246
 BuildArchitectures: noarch
 BuildRequires: smeserver-devtools
+BuildRequires: gettext
+Requires: smeserver-manager >= 11.0.0-245
+
 AutoReqProv: no
 
 Provides: e-smith-nutUPS
@@ -27,6 +30,9 @@ A module which configures the Network UPS Tools suite for operation with
 the SME server software.
 
 %changelog
+* Wed Sep 09 2026 Brian Read <brianr@koozali.org> 11.0.0-31.sme
+- Add in code to create mo files from po files into spec file [SME: 13705]
+
 * Sat Aug 22 2026 Brian Read <brianr@koozali.org> 11.0.0-30.sme
 - Clean up the en lex and add .po files [SME: 13705]
 
@@ -381,6 +387,26 @@ mkdir -p root/usr/lib/systemd/system/nut-monitor.service.d root/usr/lib/systemd/
 
 %build
 perl createlinks
+# And compile the po files for easy interpretation by I18N in server manager
+for potfile in root/usr/share/smanager/lib/SrvMngr/I18N/po/*/*.pot;
+do
+    #echo "potfile:"$potfile
+    moddir=$(dirname "$potfile")
+    module=$(basename "$potfile" .pot)
+	moduleLC=$(echo "$module" | tr 'A-Z' 'a-z')
+    #echo "moddir:"$moddir" module:"$module" moduleLC:"$moduleLC
+    for pofile in $moddir/*.po; do
+        [ -e "$pofile" ] || continue
+        echo "pofile:"${pofile}
+        lang=$(basename "$pofile" .po)
+        #echo "lang:"$lang
+        install -d "${moddir}/${lang}/LC_MESSAGES"
+        #mkdir -p "${moddir}/${lang}/LC_MESSAGES"
+        msgfmt --check -o "${moddir}/${lang}/LC_MESSAGES/${moduleLC}.mo" "$pofile"
+        echo "module:"$(find "${moddir}/${lang}" -name '*.mo')
+    done
+done
+
 
 %install
 rm -rf $RPM_BUILD_ROOT
