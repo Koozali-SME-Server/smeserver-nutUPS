@@ -5,12 +5,13 @@ $mode = $nut{Mode} || 'standalone';
 my @upses = grep(/^nut-driver\@[a-zA-Z0-9_-]+$/, $DB->keys);
 
 if ($nutstatus eq 'enabled') {
-        $OUT .= "enable nut-server.service\n" if ($mode ne 'netclient');
-        $OUT .= "disable nut-server.service\n" unless ($mode eq 'netclient');
         $OUT .= "enable nut-monitor.service\n";
+        my $drivstatus = "enable";
+        $drivstatus = "disable" if ($mode eq 'netclient');
+        $OUT .= "$drivstatus nut-server.service\n";
         foreach my $ups ( sort {$a cmp $b} @upses )
         {
-          $OUT .= "enable $ups.service\n";
+          $OUT .= "$drivstatus $ups.service\n";
         }
   }
 else

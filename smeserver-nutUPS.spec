@@ -4,7 +4,7 @@ Summary: SME server - nut UPS interaction module
 %define name smeserver-nutUPS
 Name: %{name}
 %define version 11.0.0
-%define release 31
+%define release 32
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL2.0
@@ -30,6 +30,10 @@ A module which configures the Network UPS Tools suite for operation with
 the SME server software.
 
 %changelog
+* Thu Dec 03 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-32.sme
+- prevent dirver start on netclient [SME: 13805]
+- fix smanager noise if disabled [SME: 13290]
+
 * Wed Sep 09 2026 Brian Read <brianr@koozali.org> 11.0.0-31.sme
 - Add in code to create mo files from po files into spec file [SME: 13705]
 

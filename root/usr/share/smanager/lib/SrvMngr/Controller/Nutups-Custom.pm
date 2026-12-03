@@ -262,10 +262,15 @@ sub get_status_from_device {
     # Check if the file exists and is executable
     return ["$command Not allowed"] unless (-e $command && -x $command) ;
 
-	$result = qx{$command $device};
+    system('/usr/bin/systemctl is-active --quiet nut-server');
+    if ($? != 0) {
+        return "Service NUT is currently stopped.";
+    }
+
+	$result = qx{$command $device 2>&1};
 	if ($? != 0) {
-		warn "Error executing $command command: $!";
-		return ["$command $device Error occurred $!"];
+		warn "Error executing $command command $device: $result ($!)";
+		return ["$command $device Error occurred: $result ($!)"];
 	}
 	chomp($result);
 	$result  = $result || 'No results';
